@@ -29,40 +29,6 @@
 
     .hidden { display: none !important; }
 
-        /* ===== ESTILOS DEL BLOQUEO (COUNTDOWN) ===== */
-    #lock-screen {
-      position: fixed;
-      top: 0; left: 0; width: 100%; height: 100%;
-      background: radial-gradient(circle, #3a0f1c 0%, #1a050a 100%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      z-index: 10000;
-      text-align: center;
-    }
-
-    .countdown-timer {
-      display: flex;
-      gap: 20px;
-      margin-top: 30px;
-    }
-
-    .time-unit {
-      background: var(--accent-soft);
-      padding: 15px;
-      border-radius: 12px;
-      min-width: 80px;
-      border: 2px solid var(--accent);
-    }
-
-    .time-unit span {
-      display: block;
-      font-size: 2.5rem;
-      font-weight: bold;
-      color: var(--text-pink);
-    }
-
     /* ===== AVATAR BUILDER ===== */
     .container-avatar { display: flex; height: 100vh; width: 100%; }
     .controls { width: 30%; background: var(--bg-panel); padding: 20px; overflow-y: auto; border-right: 2px solid var(--accent-soft); }
@@ -128,17 +94,6 @@
 </head>
 
 <body>
-
-  <div id="lock-screen">
-  <h1 style="color: var(--text-pink); font-size: 2.5rem; margin-bottom: 10px;">❤️ Surprise on the Way...</h1>
-  <p style="opacity: 0.8;">This page will be unlocked on February 14th</p>
-  <div class="countdown-timer">
-    <div class="time-unit"><span id="days">00</span>Días</div>
-    <div class="time-unit"><span id="hours">00</span>Hrs</div>
-    <div class="time-unit"><span id="minutes">00</span>Min</div>
-    <div class="time-unit"><span id="seconds">00</span>Seg</div>
-  </div>
-</div>
 
 <div id="deleteModal" class="modal-overlay hidden">
   <div class="modal-content">
@@ -239,34 +194,6 @@
 </div>
 
 <script>
-
-  /* --- LÓGICA DE LA CUENTA REGRESIVA --- */
-  const targetDate = new Date("February 14, 2026 00:00:00").getTime();
-
-  function updateCountdown() {
-    const now = new Date().getTime();
-    const distance = targetDate - now;
-
-    if (distance < 0) {
-      document.getElementById('lock-screen').classList.add('hidden');
-      document.getElementById('main-wrapper').classList.remove('hidden');
-      clearInterval(countInterval);
-      return;
-    }
-
-    const d = Math.floor(distance / (1000 * 60 * 60 * 24));
-    const h = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-    const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-    const s = Math.floor((distance % (1000 * 60)) / 1000);
-
-    document.getElementById('days').innerText = d.toString().padStart(2, '0');
-    document.getElementById('hours').innerText = h.toString().padStart(2, '0');
-    document.getElementById('minutes').innerText = m.toString().padStart(2, '0');
-    document.getElementById('seconds').innerText = s.toString().padStart(2, '0');
-  }
-
-  const countInterval = setInterval(updateCountdown, 1000);
-  updateCountdown();
   let editMode = false;
   let currentSlots = parseInt(localStorage.getItem('totalSlots')) || 4;
   let currentImg = "";
